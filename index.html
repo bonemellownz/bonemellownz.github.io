@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estación Digital - Cuida tu Vista</title>
+    <style>
+        /* Estética General: Estación Espacial */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #F5F5F5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- VISTA PARA MÓVILES (Territorio Hostil) --- */
+        #mobile-block {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .growing-text {
+            color: #FFF;
+            text-transform: uppercase;
+            font-weight: bold;
+            line-height: 1.2;
+            /* Animación de crecimiento cada 0.5s */
+            animation: grow 0.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes grow {
+            from { font-size: 5px; opacity: 0.3; }
+            to { font-size: 40px; opacity: 1; }
+        }
+
+        /* --- ALERTA DE SALUD (Redirección de 3 segundos) --- */
+        #health-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #003366;
+        }
+
+        .led-cube {
+            width: 50px;
+            height: 50px;
+            background: #0078d7;
+            box-shadow: 0 0 20px #0078d7;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 120, 215, 0.3);
+            position: absolute;
+            top: 0;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            from { top: 0%; }
+            to { top: 100%; }
+        }
+
+        /* --- CONTENIDO PRINCIPAL (PC) --- */
+        #main-station {
+            display: none;
+            text-align: center;
+        }
+
+        .plotter-placeholder {
+            border: 1px solid #333;
+            padding: 50px;
+            background: linear-gradient(45deg, #050505, #111);
+        }
+
+        /* Media Query para detectar móviles */
+        @media (max-width: 768px) {
+            #mobile-block { display: block; }
+            #health-alert, #main-station { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bloqueo para Móviles -->
+    <div id="mobile-block">
+        <div class="growing-text">
+            El manejo de celular para lecturas o sesiones no es apoyado por esta web.<br><br>
+            POR FAVOR CAMBIESE A PC.<br><br>
+            CUIDE SU VISTA.
+        </div>
+    </div>
+
+    <!-- Alerta de Salud (Simulación de 3 segundos) -->
+    <div id="health-alert">
+        <div class="scan-line"></div>
+        <div class="led-cube"></div>
+        <h2 style="color: #0078d7; letter-spacing: 2px;">CALIBRANDO SENSORES VISUALES</h2>
+        <p style="max-width: 400px; text-align: center; color: #888;">
+            Detectada exposición prolongada a luz de alta energía. <br>
+            Módulo de protección retiniana sugerido: <b>Filtro 450nm</b>.
+        </p>
+        <p id="countdown" style="font-family: monospace; color: #0078d7;">Iniciando en 3...</p>
+    </div>
+
+    <!-- Contenido Final (La Estación) -->
+    <div id="main-station">
+        <div class="plotter-placeholder">
+            <h1>BIENVENIDO OPERADOR MATTUS</h1>
+            <p>La estación está en órbita. Aquí los cubos LED se sincronizarán.</p>
+            <div style="color: #444; font-size: 12px; margin-top: 20px;">
+                Conectado vía Megacable: 250mb estables.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de la Alerta de 3 segundos
+        let timeLeft = 3;
+        const countdownElement = document.getElementById('countdown');
+        const alertElement = document.getElementById('health-alert');
+        const stationElement = document.getElementById('main-station');
+
+        // Solo ejecutar si no es móvil
+        if (window.innerWidth > 768) {
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownElement.textContent = `Iniciando en ${timeLeft}...`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alertElement.style.display = 'none';
+                    stationElement.style.display = 'block';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
