@@ -26,21 +26,34 @@
             text-align: center;
             padding: 20px;
         }
-
+        
+        /* --- ESTILO PARA EL TEXTO QUE SE DESBORDA --- */
         .growing-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 200vh; /* Fuerza a que la página sea el doble de alta que la pantalla */
+            gap: 300px;        /* Espacio masivo entre frases para forzar el scroll */
             color: #FFF;
             text-transform: uppercase;
             font-weight: bold;
-            line-height: 1.2;
-            /* Animación de crecimiento cada 0.5s */
-            animation: grow 0.5s infinite alternate ease-in-out;
+            text-align: center;
+            /* La animación dura 10 segundos y se queda en el tamaño máximo (forwards) */
+            animation: grow 10s forwards linear;
         }
 
         @keyframes grow {
-            from { font-size: 5px; opacity: 0.3; }
-            to { font-size: 40px; opacity: 1; }
+            0% { 
+                font-size: 10px; 
+                opacity: 0.2;
+            }
+            100% { 
+                font-size: 120px; /* Tamaño gigantesco para que no quepa en el ancho del móvil */
+                opacity: 1;
+            }
         }
-
+        
         /* --- ALERTA DE SALUD (Redirección de 3 segundos) --- */
         #health-alert {
             position: fixed;
