@@ -3,175 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estación Digital - Cuida tu Vista</title>
+    <title>Bootcamp Bonemellow | Academia de Interpretación y Empleo Bilingüe</title>
     <style>
-        /* Estética General: Estación Espacial */
-        body, html {
+        :root {
+            --bg-dark: #0a0a0c;
+            --panel-bg: #121318;
+            --border-color: #2a2d38;
+            --accent-red: #e63946;
+            --accent-glow: #ff1e27;
+            --text-main: #e0e0e0;
+            --text-gold: #f4a261;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #000;
-            color: #F5F5F5;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
-        /* --- VISTA PARA MÓVILES (Territorio Hostil) --- */
-        #mobile-block {
-            display: none;
-            text-align: center;
-            padding: 20px;
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at top, #1a080a 0%, #0a0a0c 70%);
         }
-        
-        /* --- ESTILO PARA EL TEXTO QUE SE DESBORDA --- */
-        .growing-text {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 200vh; /* Fuerza a que la página sea el doble de alta que la pantalla */
-            gap: 300px;        /* Espacio masivo entre frases para forzar el scroll */
-            color: #FFF;
+
+        header {
+            border-bottom: 2px solid var(--accent-red);
+            padding: 2rem 1rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(20,5,5,0.8) 0%, rgba(10,10,12,0.9) 100%);
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.2);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: #fff;
             text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .subtitle {
+            color: var(--text-gold);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-red);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.15);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 0.3rem 0.8rem;
             font-weight: bold;
-            text-align: center;
-            /* La animación dura 10 segundos y se queda en el tamaño máximo (forwards) */
-            animation: grow 10s forwards linear;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
         }
 
-        @keyframes grow {
-            0% { 
-                font-size: 10px; 
-                opacity: 0.2;
-            }
-            100% { 
-                font-size: 120px; /* Tamaño gigantesco para que no quepa en el ancho del móvil */
-                opacity: 1;
-            }
-        }
-        
-        /* --- ALERTA DE SALUD (Redirección de 3 segundos) --- */
-        #health-alert {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border: 2px solid #003366;
+        .experience-list {
+            list-style: none;
+            margin-top: 1rem;
         }
 
-        .led-cube {
-            width: 50px;
-            height: 50px;
-            background: #0078d7;
-            box-shadow: 0 0 20px #0078d7;
-            margin-bottom: 20px;
-            animation: pulse 1s infinite;
+        .experience-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.1); opacity: 1; }
-            100% { transform: scale(1); opacity: 0.8; }
-        }
-
-        .scan-line {
-            width: 100%;
-            height: 2px;
-            background: rgba(0, 120, 215, 0.3);
+        .experience-list li::before {
+            content: "⚔️";
             position: absolute;
+            left: 0;
             top: 0;
-            animation: scan 2s linear infinite;
+            font-size: 0.8rem;
         }
 
-        @keyframes scan {
-            from { top: 0%; }
-            to { top: 100%; }
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
         }
 
-        /* --- CONTENIDO PRINCIPAL (PC) --- */
-        #main-station {
-            display: none;
+        .tier-card {
+            background: #161820;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
             text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
         }
 
-        .plotter-placeholder {
-            border: 1px solid #333;
-            padding: 50px;
-            background: linear-gradient(45deg, #050505, #111);
+        .tier-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-red);
         }
 
-        /* Media Query para detectar móviles */
-        @media (max-width: 768px) {
-            #mobile-block { display: block; }
-            #health-alert, #main-station { display: none !important; }
+        .tier-price {
+            font-size: 2rem;
+            color: var(--text-gold);
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
-    <!-- Bloqueo para Móviles -->
-    <div id="mobile-block">
-        <div class="growing-text">
-            El manejo de celular para lecturas o sesiones no es apoyado por esta web.<br><br>
-            POR FAVOR CAMBIESE A PC.<br><br>
-            CUIDE SU VISTA.
+    <header>
+        <div class="title">Bootcamp Bonemellow</div>
+        <div class="subtitle">Academia de Interpretación y Empleo Bilingüe</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- PROPUESTA Y TRAYECTORIA REAL -->
+        <div class="panel">
+            <span class="badge">LIDERAZGO Y EXPERIENCIA COMPROBADA</span>
+            <h2>Formación Real para la Trinchera Bilingüe</h2>
+            <p>Prepárate para ingresar al campo laboral de alto rendimiento. Enfoque directo en el desarrollo de fluidez, confianza y dominio técnico para empresas de interpretación y call centers de nivel internacional.</p>
+            
+            <ul class="experience-list">
+                <li><strong>Instrucción Certificada:</strong> Experiencia real en interpretación para llamadas de emergencia (911) en Language Line.</li>
+                <li><strong>Trayectoria de Campo:</strong> Años de práctica operativa en Alorica y Teleperformance.</li>
+                <li><strong>Enfoque Práctico:</strong> Entrenamiento diseñado para que domines las entrevistas y consigas empleo rápido.</li>
+            </ul>
         </div>
-    </div>
 
-    <!-- Alerta de Salud (Simulación de 3 segundos) -->
-    <div id="health-alert">
-        <div class="scan-line"></div>
-        <div class="led-cube"></div>
-        <h2 style="color: #0078d7; letter-spacing: 2px;">CALIBRANDO SENSORES VISUALES</h2>
-        <p style="max-width: 400px; text-align: center; color: #888;">
-            Detectada exposición prolongada a luz de alta energía. <br>
-            Módulo de protección retiniana sugerido: <b>Filtro 450nm</b>.
-        </p>
-        <p id="countdown" style="font-family: monospace; color: #0078d7;">Iniciando en 3...</p>
-    </div>
+        <!-- SALÓN THEAVEKS / SIMULACIÓN INTERACTIVA -->
+        <div class="panel">
+            <span class="badge">METODOLOGÍA DE SIMULACIÓN</span>
+            <h2>Salón "TheAveks" — Incursiones de Práctica</h2>
+            <p>Aprender no tiene por qué ser aburrido. En el salón <strong>TheAveks</strong> utilizamos entonos virtuales interactivos como simuladores de conversación en vivo. Practica callouts, resolución de crisis, dinámicas de equipo y entrevistas en tiempo real en un ambiente controlado de inmersión total.</p>
+        </div>
 
-    <!-- Contenido Final (La Estación) -->
-    <div id="main-station">
-        <div class="plotter-placeholder">
-            <h1>BIENVENIDO OPERADOR MATTUS</h1>
-            <p>La estación está en órbita. Aquí los cubos LED se sincronizarán.</p>
-            <div style="color: #444; font-size: 12px; margin-top: 20px;">
-                Conectado vía Megacable: 250mb estables.
+        <!-- PROGRAMA Y NIVELES -->
+        <div class="panel">
+            <h2>Niveles de Formación</h2>
+            <div class="tiers-grid">
+                
+                <div class="tier-card">
+                    <h3>Nivel Fundamentos</h3>
+                    <div class="tier-price">$1,500 MXN</div>
+                    <p>Bases sólidas de estructura, pronunciación y pérdida del miedo escénico al hablar.</p>
+                </div>
+
+                <div class="tier-card">
+                    <h3>Nivel Conversacional</h3>
+                    <div class="tier-price">$2,200 MXN</div>
+                    <p>Inmersión en fluidez, manejo de vocabulario técnico y simulación de llamadas en vivo.</p>
+                </div>
+
+                <div class="tier-card" style="border-color: var(--accent-red);">
+                    <h3 style="color: var(--accent-red);">Inmersión Total</h3>
+                    <div class="tier-price">$3,000 MXN</div>
+                    <p>Preparación avanzada para interpretación profesional, escenarios de alta presión e inserción laboral.</p>
+                </div>
+
             </div>
         </div>
+
     </div>
 
-    <script>
-        // Lógica de la Alerta de 3 segundos
-        let timeLeft = 3;
-        const countdownElement = document.getElementById('countdown');
-        const alertElement = document.getElementById('health-alert');
-        const stationElement = document.getElementById('main-station');
+    <footer>
+        <p>&copy; Bootcamp Bonemellow. Salón TheAveks — Todos los derechos reservados.</p>
+    </footer>
 
-        // Solo ejecutar si no es móvil
-        if (window.innerWidth > 768) {
-            const timer = setInterval(() => {
-                timeLeft--;
-                countdownElement.textContent = `Iniciando en ${timeLeft}...`;
-                
-                if (timeLeft <= 0) {
-                    clearInterval(timer);
-                    alertElement.style.display = 'none';
-                    stationElement.style.display = 'block';
-                }
-            }, 1000);
-        }
-    </script>
 </body>
 </html>
