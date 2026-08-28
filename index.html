@@ -5,22 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bootcamp Bonemellow | Academia de Interpretación Bilingüe</title>
     <style>
-        /* --- ESTÉTIKA GENERAL: ESTACIÓN DIGITAL / GRIMHAVEN --- */
-        * {
-            box-sizing: border-box;
-        }
+        /* Base & Reset */
+        * { box-sizing: border-box; }
         body, html {
             margin: 0;
             padding: 0;
             width: 100%;
-            height: 100%;
-            background-color: #08080a;
-            color: #d1d5db;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            overflow-x: hidden;
+            min-height: 100vh;
+            background-color: #050508;
+            color: #E0E0E0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* --- VISTA PARA MÓVILES (Territorio Hostil / Bloqueo Intacto) --- */
+        /* --- VISTA MÓVIL --- */
         #mobile-block {
             display: none;
             text-align: center;
@@ -32,27 +29,33 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 200vh;
-            gap: 300px;
+            padding: 40px 20px;
+            gap: 20px;
             color: #FFF;
             text-transform: uppercase;
             font-weight: bold;
             text-align: center;
-            animation: grow 10s forwards linear;
+            border: 1px solid #900;
+            background: rgba(20, 0, 0, 0.8);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+            border-radius: 8px;
+            margin-top: 50px;
         }
 
-        @keyframes grow {
-            0% { 
-                font-size: 10px; 
-                opacity: 0.2;
-            }
-            100% { 
-                font-size: 120px; 
-                opacity: 1;
-            }
+        .btn-continue-mobile {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: linear-gradient(180deg, #8b0000, #4a0000);
+            color: #fff;
+            border: 1px solid #ff3333;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            text-transform: uppercase;
         }
-        
-        /* --- ALERTA DE SALUD (Redirección de 3 segundos Intacta) --- */
+
+        /* --- ALERTA DE SALUD (3 SEGUNDOS) --- */
         #health-alert {
             position: fixed;
             top: 0;
@@ -97,165 +100,186 @@
             to { top: 100%; }
         }
 
-        /* --- CONTENIDO PRINCIPAL: PORTAL BOOTCAMP BONEMELLOW (GRIMHAVEN STYLE) --- */
-        #main-station {
+        /* --- ESTRUCTURA TIBIA / GRIMHAVEN LAYOUT --- */
+        #main-wrapper {
             display: none;
-            width: 100%;
             max-width: 1200px;
-            margin: 0 auto;
-            padding: 30px 20px;
+            margin: 20px auto;
+            border: 2px solid #222;
+            background: #0a0a0f;
+            box-shadow: 0 0 30px rgba(0,0,0,0.9);
         }
 
-        /* Header / Marca */
-        .header-banner {
-            background: linear-gradient(180deg, #150505 0%, #08080a 100%);
-            border: 1px solid #4a0d0d;
-            box-shadow: 0 0 15px rgba(220, 38, 38, 0.2);
-            padding: 30px;
-            text-align: center;
-            border-radius: 4px;
-            margin-bottom: 30px;
-            position: relative;
-        }
-
-        .header-banner h1 {
-            color: #ef4444;
-            font-size: 2.5rem;
-            letter-spacing: 3px;
-            margin: 0;
-            text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
-        }
-
-        .header-banner p {
-            color: #9ca3af;
-            font-size: 1.1rem;
-            margin-top: 10px;
-        }
-
-        .badge-status {
-            display: inline-block;
-            background: #270909;
-            border: 1px solid #ef4444;
-            color: #fca5a5;
-            padding: 4px 12px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 15px;
-            border-radius: 2px;
-        }
-
-        /* Grid de Secciones */
-        .portal-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 20px;
-        }
-
-        /* Paneles Estilo GrimHaven */
-        .grim-panel {
-            background: #0f0f13;
-            border: 1px solid #26262e;
-            border-left: 3px solid #dc2626;
+        /* Header Superior */
+        header.header-banner {
+            border-bottom: 2px solid #8b0000;
             padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 2px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #1f0000, #0a0a0f);
+            text-align: center;
         }
 
-        .grim-panel h2 {
-            color: #f3f4f6;
-            font-size: 1.4rem;
-            border-bottom: 1px solid #26262e;
-            padding-bottom: 10px;
-            margin-top: 0;
+        header.header-banner h1 {
+            color: #ff3333;
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 30px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        header.header-banner p {
+            color: #aaa;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+        }
+
+        /* Layout 2 Columnas Estándar */
+        .layout-container {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            min-height: 600px;
         }
 
-        .grim-panel h2 span {
-            color: #ef4444;
-            font-size: 0.9rem;
+        /* Sidebar Lateral (Menú Estilo Tibia) */
+        aside.sidebar {
+            width: 240px;
+            background: #07070a;
+            border-right: 1px solid #1a1a24;
+            padding: 15px 10px;
+            flex-shrink: 0;
         }
 
-        /* Trayectoria Real */
-        .experience-box {
-            background: rgba(220, 38, 38, 0.05);
-            border: 1px solid rgba(220, 38, 38, 0.2);
+        .menu-group {
+            margin-bottom: 20px;
+        }
+
+        .menu-title {
+            color: #8b0000;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+        }
+
+        .menu-btn {
+            width: 100%;
+            background: linear-gradient(180deg, #15151c, #0d0d12);
+            border: 1px solid #252533;
+            color: #ccc;
+            padding: 10px;
+            margin-bottom: 6px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s;
+            display: block;
+        }
+
+        .menu-btn:hover, .menu-btn.active {
+            background: linear-gradient(180deg, #8b0000, #4a0000);
+            color: #fff;
+            border-color: #ff3333;
+            box-shadow: 0 0 8px rgba(255,0,0,0.4);
+        }
+
+        /* Panel Central Dinámico */
+        main.content-panel {
+            flex-grow: 1;
+            padding: 25px;
+            background: #0c0c12;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .panel-header {
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            color: #ff3333;
+            margin: 0;
+            font-size: 22px;
+            text-transform: uppercase;
+        }
+
+        /* Estilos de Contenido Interno */
+        .news-box {
+            background: #101017;
+            border: 1px solid #1f1f2e;
             padding: 15px;
-            margin-top: 15px;
-            border-radius: 4px;
+            border-left: 4px solid #8b0000;
+            margin-bottom: 15px;
         }
 
-        .experience-box h3 {
-            color: #fca5a5;
-            margin-top: 0;
-            font-size: 1.1rem;
+        .news-date {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 5px;
         }
 
-        /* Tarjetas de Tiers / Niveles */
         .tier-card {
-            background: #141419;
-            border: 1px solid #2a2a35;
+            background: #12121a;
+            border: 1px solid #222;
             padding: 15px;
             margin-bottom: 15px;
-            transition: transform 0.2s, border-color 0.2s;
+            border-radius: 4px;
         }
 
-        .tier-card:hover {
-            border-color: #ef4444;
-            transform: translateY(-2px);
+        .tier-card.featured {
+            border-color: #8b0000;
+            box-shadow: 0 0 10px rgba(139,0,0,0.3);
         }
 
-        .tier-card .price {
-            color: #ef4444;
-            font-size: 1.3rem;
+        .tier-price {
+            color: #ff3333;
+            font-size: 20px;
             font-weight: bold;
-            float: right;
         }
 
-        .tier-card h4 {
-            margin: 0 0 5px 0;
-            color: #f3f4f6;
-        }
-
-        .tier-card p {
-            margin: 0;
-            font-size: 0.85rem;
-            color: #9ca3af;
-        }
-
-        /* Footer de la Estación */
-        .station-footer {
+        footer {
+            border-top: 1px solid #1f1f2e;
+            padding: 15px;
             text-align: center;
-            border-top: 1px solid #1f1f23;
-            padding-top: 20px;
-            margin-top: 30px;
-            color: #4b5563;
-            font-size: 0.8rem;
+            font-size: 12px;
+            color: #555;
+            background: #050508;
         }
 
         /* Media Query Móvil */
         @media (max-width: 768px) {
             #mobile-block { display: block; }
-            #health-alert, #main-station { display: none !important; }
+            #health-alert { display: none !important; }
+            #main-wrapper { display: none; }
+            .layout-container { flex-direction: column; }
+            aside.sidebar { width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Bloqueo para Móviles (Manteniéndolo intacto) -->
+    <!-- Bloqueo Móvil -->
     <div id="mobile-block">
         <div class="growing-text">
             El manejo de celular para lecturas o sesiones no es apoyado por esta web.<br><br>
             POR FAVOR CAMBIESE A PC.<br><br>
             CUIDE SU VISTA.
+            <button class="btn-continue-mobile" onclick="forceMobileAccess()">Continuar de todos modos</button>
         </div>
     </div>
 
-    <!-- Alerta de Salud (Simulación de 3 segundos Intacta) -->
+    <!-- Alerta de Salud (3s) -->
     <div id="health-alert">
         <div class="scan-line"></div>
         <div class="led-cube"></div>
@@ -267,91 +291,121 @@
         <p id="countdown" style="font-family: monospace; color: #0078d7;">Iniciando en 3...</p>
     </div>
 
-    <!-- Contenido Final (La Estación Bonemellow / Portal GrimHaven) -->
-    <div id="main-station">
-        
-        <!-- Banner Superior -->
-        <div class="header-banner">
+    <!-- Layout Estándar de Tibia / GrimHaven -->
+    <div id="main-wrapper">
+        <header class="header-banner">
             <h1>Bootcamp Bonemellow</h1>
             <p>Academia de Interpretación y Empleo Bilingüe</p>
-            <div class="badge-status">Operador Mattus — Salón Principal: TheAveks</div>
-        </div>
+        </header>
 
-        <div class="portal-grid">
-            
-            <!-- Columna Izquierda: Contenido Principal -->
-            <div class="main-content">
+        <div class="layout-container">
+            <!-- Sidebar / Botones de Menú -->
+            <aside class="sidebar">
+                <div class="menu-group">
+                    <div class="menu-title">Navegación</div>
+                    <button class="menu-btn active" onclick="switchTab('news')">Latest News</button>
+                    <button class="menu-btn" onclick="switchTab('trayectoria')">Trayectoria Real</button>
+                    <button class="menu-btn" onclick="switchTab('simulador')">Salón TheAveks</button>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-title">Academia</div>
+                    <button class="menu-btn" onclick="switchTab('tiers')">Niveles & Precios</button>
+                    <button class="menu-btn" onclick="switchTab('registro')">Inscripciones</button>
+                </div>
+            </aside>
+
+            <!-- Panel Central -->
+            <main class="content-panel">
                 
-                <!-- Panel de Propuesta y Trayectoria -->
-                <div class="grim-panel">
-                    <h2>FORMACIÓN REAL <span>[TRINCHERA BILINGÜE]</span></h2>
-                    <p>
-                        Diseñado para quienes buscan alzar el vuelo y conseguir empleo real en el sector de interpretación y atención bilingüe. Formación práctica enfocada en fluidez, vocabulario técnico y manejo de llamadas de alta exigencia.
-                    </p>
-
-                    <div class="experience-box">
-                        <h3>RESPALDO DE EXPERIENCIA DIRECTA</h3>
-                        <p style="font-size: 0.9rem; margin: 0; color: #d1d5db;">
-                            Capacitación basada en años de experiencia real en llamadas críticas de emergencia (911/Language Line), Alorica y Teleperformance. Preparación seria para el mundo profesional.
+                <!-- TAB: LATEST NEWS -->
+                <div id="tab-news" class="tab-content active">
+                    <div class="panel-header">
+                        <h2>Latest News - Bootcamp Bonemellow</h2>
+                    </div>
+                    <div class="news-box">
+                        <div class="news-date">28 de Agosto, 2026</div>
+                        <h3 style="margin: 0 0 10px 0; color: #d0d0d0;">Actualización de la Plataforma</h3>
+                        <p style="margin: 0; color: #aaa; font-size: 14px;">
+                            Se ha reestructurado el portal de la academia al formato estándar navegable. Explora los botones del menú lateral para consultar la oferta académica y la trayectoria del proyecto.
                         </p>
                     </div>
                 </div>
 
-                <!-- Panel de Gamificación (Salón TheAveks) -->
-                <div class="grim-panel">
-                    <h2>SALÓN "THEAVEKS" <span>[SIMULADOR INTERACTIVO]</span></h2>
-                    <p>
-                        Entorno de práctica en vivo donde simulamos escenarios reales, entrevistas de trabajo y atención de llamadas utilizando un servidor de simulación interactivo. 
-                    </p>
-                    <p style="font-size: 0.85rem; color: #9ca3af;">
-                        * La gamificación sirviendo a la enseñanza: práctica constante de conversación sin presiones externas en un ambiente inmersivo.
-                    </p>
+                <!-- TAB: TRAYECTORIA -->
+                <div id="tab-trayectoria" class="tab-content">
+                    <div class="panel-header">
+                        <h2>Trayectoria & Respaldo Real</h2>
+                    </div>
+                    <p style="color: #bbb;">Instrucción basada en experiencia técnica de trinchera:</p>
+                    <ul style="color: #aaa; line-height: 1.8;">
+                        <li><b>Language Line:</b> Interpretación certificada en llamadas de emergencia 911[cite: 1].</li>
+                        <li><b>Alorica & Teleperformance:</b> Operación bilingüe de alta exigencia en entornos corporativos[cite: 1].</li>
+                        <li>Dominio de vocabulario técnico en tiempo real y gestión de escenarios bajo presión[cite: 1].</li>
+                    </ul>
                 </div>
 
-            </div>
+                <!-- TAB: SIMULADOR THEAVEKS -->
+                <div id="tab-simulador" class="tab-content">
+                    <div class="panel-header">
+                        <h2>Simulador Interactivo "TheAveks"</h2>
+                    </div>
+                    <p style="color: #bbb;">Gamificación aplicada al aprendizaje práctico[cite: 1]:</p>
+                    <ul style="color: #aaa; line-height: 1.8;">
+                        <li>Ambiente interactivo para perder el miedo al micrófono y ganar fluidez conversacional[cite: 1].</li>
+                        <li>Simulaciones en vivo de entrevistas de trabajo para el sector bilingüe[cite: 1].</li>
+                        <li>Prácticas controladas de atención de llamadas en entornos dinámicos.</li>
+                    </ul>
+                </div>
 
-            <!-- Columna Derecha: Tiers y Estructura -->
-            <div class="sidebar">
-                
-                <div class="grim-panel">
-                    <h2>PROGRAMAS <span>[TIERS]</span></h2>
-
+                <!-- TAB: TIERS -->
+                <div id="tab-tiers" class="tab-content">
+                    <div class="panel-header">
+                        <h2>Niveles de Formación & Inversión</h2>
+                    </div>
+                    
                     <div class="tier-card">
-                        <span class="price">$1,500</span>
-                        <h4>Nivel 1: Fundamentos</h4>
-                        <p>Bases de interpretación, estructuras conversacionales e introducción al vocabulario laboral.</p>
+                        <h3 style="margin:0; color:#fff;">Tier 1: Fundamentos</h3>
+                        <div class="tier-price">$1,500 MXN</div>[cite: 1]
+                        <p style="color:#aaa; font-size:13px;">Bases de conversación, construcción de vocabulario y confianza al hablar[cite: 1].</p>
                     </div>
 
                     <div class="tier-card">
-                        <span class="price">$2,200</span>
-                        <h4>Nivel 2: Fluidez Total</h4>
-                        <p>Simulación de llamadas, manejo de objeciones y práctica intensa en el Salón TheAveks.</p>
+                        <h3 style="margin:0; color:#fff;">Tier 2: Fluidez</h3>
+                        <div class="tier-price">$2,200 MXN</div>[cite: 1]
+                        <p style="color:#aaa; font-size:13px;">Práctica intensiva en simulador, ritmo conversacional y manejo de velocidad[cite: 1].</p>
                     </div>
 
-                    <div class="tier-card" style="border-color: #ef4444;">
-                        <span class="price">$3,000</span>
-                        <h4>Inmersión Total</h4>
-                        <p>Preparación profesional completa, simulación 911/emergencias y couch directo para entrevistas de empleo.</p>
+                    <div class="tier-card featured">
+                        <h3 style="margin:0; color:#ff3333;">Tier 3: Inmersión Total (Profesional)</h3>[cite: 1]
+                        <div class="tier-price">$3,000 MXN</div>[cite: 1]
+                        <p style="color:#aaa; font-size:13px;">Preparación para llamadas de alta exigencia, simulación de entrevistas y perfilado laboral directo[cite: 1].</p>
                     </div>
                 </div>
 
-            </div>
+                <!-- TAB: REGISTRO -->
+                <div id="tab-registro" class="tab-content">
+                    <div class="panel-header">
+                        <h2>Inscripciones & Contacto</h2>
+                    </div>
+                    <p style="color: #bbb;">Proceso de selección para el primer salón <b>TheAveks</b>.</p>
+                    <p style="color: #888; font-size: 14px;">Contacta con la administración para evaluar tu nivel actual y coordinar tu horario de simulador.</p>
+                </div>
 
+            </main>
         </div>
 
-        <!-- Pie de Página -->
-        <div class="station-footer">
-            ESTACIÓN DIGITAL BONEMELLOW | Conectado vía Megacable: 250mb estables | Operador: Mattus Alen
-        </div>
-
+        <footer>
+            OPERADOR MATTUS | Estación activa en órbita | Conectado vía Megacable: 250mb estables.
+        </footer>
     </div>
 
     <script>
-        // Lógica de la Alerta de 3 segundos (Manteniéndola intacta)
+        // Lógica Alerta 3s
         let timeLeft = 3;
         const countdownElement = document.getElementById('countdown');
         const alertElement = document.getElementById('health-alert');
-        const stationElement = document.getElementById('main-station');
+        const mainWrapper = document.getElementById('main-wrapper');
 
         if (window.innerWidth > 768) {
             const timer = setInterval(() => {
@@ -361,10 +415,34 @@
                 if (timeLeft <= 0) {
                     clearInterval(timer);
                     alertElement.style.display = 'none';
-                    stationElement.style.display = 'block';
+                    mainWrapper.style.display = 'block';
                 }
             }, 1000);
         }
+
+        // Fuerza acceso en móvil
+        function forceMobileAccess() {
+            document.getElementById('mobile-block').style.display = 'none';
+            mainWrapper.style.display = 'block';
+        }
+
+        // Cambio Dinámico de Tabs (Menú Tibia)
+        function switchTab(tabId) {
+            // Ocultar todos los contenidos
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Desactivar todos los botones
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar la tab seleccionada
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Activar botón presionado
+            event.currentTarget.classList.add('active');
+        }
     </script>
 </body>
+</html>
 </html>
