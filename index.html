@@ -15,6 +15,16 @@
             background-color: #050508;
             color: #E0E0E0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.5s ease;
+        }
+
+        /* --- CLASE PARA EL FONDO OFICIAL (SOLO AL ENTRAR AL MAIN) --- */
+        body.bg-active {
+            background-image: linear-gradient(rgba(5, 5, 8, 0.75), rgba(5, 5, 8, 0.75)), url('bg-tibia.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
         /* --- VISTA MÓVIL (Territorio Hostil) --- */
@@ -106,7 +116,7 @@
             max-width: 1280px;
             margin: 20px auto;
             border: 2px solid #2a1a08;
-            background: #0a0a0f;
+            background: rgba(10, 10, 15, 0.92); /* Ligeramente transparente para lucir el arte */
             box-shadow: 0 0 35px rgba(0,0,0,0.95);
         }
 
@@ -154,7 +164,7 @@
         /* COLUMNA 1: Menú Lateral Izquierdo */
         aside.sidebar-left {
             width: 220px;
-            background: #07070a;
+            background: rgba(7, 7, 10, 0.95);
             border-right: 1px solid #1c1c28;
             padding: 15px 10px;
             flex-shrink: 0;
@@ -202,12 +212,12 @@
         main.content-panel {
             flex-grow: 1;
             padding: 25px;
-            background: #0c0c12;
+            background: rgba(12, 12, 18, 0.9);
             border-right: 1px solid #1c1c28;
         }
 
         .main-container-box {
-            background: #101017;
+            background: rgba(16, 16, 23, 0.95);
             border: 1px solid #222233;
             padding: 20px;
             border-radius: 4px;
@@ -233,13 +243,13 @@
         /* COLUMNA 3: Barra Estática Derecha (Anclaje a Tierra) */
         aside.sidebar-right {
             width: 260px;
-            background: #07070a;
+            background: rgba(7, 7, 10, 0.95);
             padding: 15px;
             flex-shrink: 0;
         }
 
         .widget-box {
-            background: #101017;
+            background: rgba(16, 16, 23, 0.95);
             border: 1px solid #252533;
             padding: 15px;
             border-radius: 4px;
@@ -391,19 +401,19 @@
                         <h2 class="panel-title">Trayectoria & Respaldo Real</h2>
                         <p style="color: #bbb;">Instrucción basada en experiencia técnica de trinchera:</p>
                         <ul style="color: #aaa; line-height: 1.8;">
-                            <li><b>Language Line:</b> Interpretación certificada en llamadas de emergencia 911[cite: 1].</li>
-                            <li><b>Alorica & Teleperformance:</b> Operación bilingüe de alta exigencia en entornos corporativos[cite: 1].</li>
-                            <li>Dominio de vocabulario técnico en tiempo real y gestión de escenarios bajo presión[cite: 1].</li>
+                            <li><b>Language Line:</b> Interpretación certificada en llamadas de emergencia 911.</li>
+                            <li><b>Alorica & Teleperformance:</b> Operación bilingüe de alta exigencia en entornos corporativos.</li>
+                            <li>Dominio de vocabulario técnico en tiempo real y gestión de escenarios bajo presión.</li>
                         </ul>
                     </div>
 
                     <!-- TAB: SIMULADOR THEAVEKS -->
                     <div id="tab-simulador" class="tab-content">
                         <h2 class="panel-title">Simulador Interactivo "TheAveks"</h2>
-                        <p style="color: #bbb;">Gamificación aplicada al aprendizaje práctico[cite: 1]:</p>
+                        <p style="color: #bbb;">Gamificación aplicada al aprendizaje práctico:</p>
                         <ul style="color: #aaa; line-height: 1.8;">
-                            <li>Ambiente interactivo para perder el miedo al micrófono y ganar fluidez conversacional[cite: 1].</li>
-                            <li>Simulaciones en vivo de entrevistas de trabajo para el sector bilingüe[cite: 1].</li>
+                            <li>Ambiente interactivo para perder el miedo al micrófono y ganar fluidez conversacional.</li>
+                            <li>Simulaciones en vivo de entrevistas de trabajo para el sector bilingüe.</li>
                             <li>Prácticas controladas de atención de llamadas en entornos dinámicos.</li>
                         </ul>
                     </div>
@@ -414,24 +424,24 @@
                         
                         <div style="margin-bottom: 15px;">
                             <h3 style="margin:0; color:#fff;">Tier 1: Fundamentos</h3>
-                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$1,500 MXN</div>[cite: 1]
-                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Bases de conversación, construcción de vocabulario y confianza al hablar[cite: 1].</p>
+                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$1,500 MXN</div>
+                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Bases de conversación, construcción de vocabulario y confianza al hablar.</p>
                         </div>
 
                         <div class="wood-divider"></div>
 
                         <div style="margin-bottom: 15px;">
                             <h3 style="margin:0; color:#fff;">Tier 2: Fluidez</h3>
-                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$2,200 MXN</div>[cite: 1]
-                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Práctica intensiva en simulador, ritmo conversacional y manejo de velocidad[cite: 1].</p>
+                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$2,200 MXN</div>
+                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Práctica intensiva en simulador, ritmo conversacional y manejo de velocidad.</p>
                         </div>
 
                         <div class="wood-divider"></div>
 
                         <div>
-                            <h3 style="margin:0; color:#ffaa33;">Tier 3: Inmersión Total (Profesional)</h3>[cite: 1]
-                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$3,000 MXN</div>[cite: 1]
-                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Preparación para llamadas de alta exigencia, simulación de entrevistas y perfilado laboral directo[cite: 1].</p>
+                            <h3 style="margin:0; color:#ffaa33;">Tier 3: Inmersión Total (Profesional)</h3>
+                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$3,000 MXN</div>
+                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Preparación para llamadas de alta exigencia, simulación de entrevistas y perfilado laboral directo.</p>
                         </div>
                     </div>
 
@@ -499,6 +509,7 @@
                     clearInterval(timer);
                     alertElement.style.display = 'none';
                     mainWrapper.style.display = 'block';
+                    document.body.classList.add('bg-active'); // Activa el fondo al terminar los 3s
                 }
             }, 1000);
         }
@@ -507,6 +518,7 @@
         function forceMobileAccess() {
             document.getElementById('mobile-block').style.display = 'none';
             mainWrapper.style.display = 'block';
+            document.body.classList.add('bg-active'); // Activa el fondo si entra por móvil
         }
 
         // Cambio Dinámico de Tabs
