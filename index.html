@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bootcamp Bonemellow | Academia de Interpretación Bilingüe</title>
+    <title>Bootcamp Bonemellow | Registro de Aventureros</title>
     <style>
-        /* Reset y Base */
         * { box-sizing: border-box; }
         body, html {
             margin: 0;
@@ -18,7 +17,7 @@
             transition: background 0.5s ease;
         }
 
-        /* --- CLASE PARA EL FONDO OFICIAL (SOLO AL ENTRAR AL MAIN) --- */
+        /* --- FONDO ESCRITORIO --- */
         body.bg-active {
             background-image: linear-gradient(rgba(5, 5, 8, 0.75), rgba(5, 5, 8, 0.75)), url('bg-tibia.jpg.jpg');
             background-size: cover;
@@ -27,11 +26,26 @@
             background-attachment: fixed;
         }
 
-        /* --- VISTA MÓVIL (Territorio Hostil) --- */
+        /* --- BLOQUEO Y FONDO MÓVIL --- */
         #mobile-block {
             display: none;
             text-align: center;
             padding: 20px;
+        }
+
+        /* Fondo exclusivo para pantallas pequeñas (< 900px) */
+        @media (max-width: 900px) {
+            body.bg-active, body {
+                background-image: linear-gradient(rgba(5, 5, 8, 0.80), rgba(5, 5, 8, 0.80)), url('bg-tibia-mobile.jpg') !important;
+                background-size: cover !important;
+                background-position: center !important;
+                background-attachment: fixed !important;
+            }
+            #mobile-block { display: block; }
+            #health-alert { display: none !important; }
+            #main-wrapper { display: none; }
+            .layout-container { flex-direction: column; }
+            aside.sidebar-left, aside.sidebar-right { width: 100% !important; }
         }
         
         .growing-text {
@@ -39,21 +53,21 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px;
-            gap: 20px;
+            padding: 30px 20px;
+            gap: 15px;
             color: #FFF;
             text-transform: uppercase;
             font-weight: bold;
             text-align: center;
             border: 1px solid #900;
-            background: rgba(20, 0, 0, 0.85);
+            background: rgba(20, 0, 0, 0.88);
             box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
             border-radius: 8px;
-            margin-top: 50px;
+            margin-top: 30px;
         }
 
         .btn-continue-mobile {
-            margin-top: 20px;
+            margin-top: 15px;
             padding: 12px 24px;
             background: linear-gradient(180deg, #8b0000, #4a0000);
             color: #fff;
@@ -65,29 +79,20 @@
             text-transform: uppercase;
         }
 
-        /* --- ALERTA DE SALUD (3 SEGUNDOS) --- */
+        /* --- ALERTA DE SALUD --- */
         #health-alert {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
             border: 2px solid #003366;
         }
 
         .led-cube {
-            width: 50px;
-            height: 50px;
-            background: #0078d7;
-            box-shadow: 0 0 20px #0078d7;
-            margin-bottom: 20px;
-            animation: pulse 1s infinite;
+            width: 50px; height: 50px;
+            background: #0078d7; box-shadow: 0 0 20px #0078d7;
+            margin-bottom: 20px; animation: pulse 1s infinite;
         }
 
         @keyframes pulse {
@@ -97,232 +102,87 @@
         }
 
         .scan-line {
-            width: 100%;
-            height: 2px;
+            width: 100%; height: 2px;
             background: rgba(0, 120, 215, 0.3);
-            position: absolute;
-            top: 0;
+            position: absolute; top: 0;
             animation: scan 2s linear infinite;
         }
 
-        @keyframes scan {
-            from { top: 0%; }
-            to { top: 100%; }
-        }
+        @keyframes scan { from { top: 0%; } to { top: 100%; } }
 
-        /* --- LAYOUT ESTÁNDAR TIBERA (3 COLUMNAS) --- */
+        /* --- LAYOUT CENTRAL --- */
         #main-wrapper {
             display: none;
             max-width: 1280px;
             margin: 20px auto;
             border: 2px solid #2a1a08;
-            background: rgba(10, 10, 15, 0.92); /* Ligeramente transparente para lucir el arte */
+            background: rgba(10, 10, 15, 0.92);
             box-shadow: 0 0 35px rgba(0,0,0,0.95);
         }
 
-        /* Moldura de Madera Superior */
         .wood-bar {
             background: linear-gradient(180deg, #4a2c11 0%, #2b1807 50%, #1a0e04 100%);
-            border-top: 1px solid #7a4b1e;
-            border-bottom: 2px solid #110902;
-            padding: 18px 25px;
-            text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+            border-top: 1px solid #7a4b1e; border-bottom: 2px solid #110902;
+            padding: 18px 25px; text-align: center;
         }
 
-        .wood-bar h1 {
-            color: #ffaa33;
-            margin: 0;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-size: 28px;
-            text-shadow: 2px 2px 4px #000;
-        }
+        .wood-bar h1 { color: #ffaa33; margin: 0; letter-spacing: 3px; text-transform: uppercase; font-size: 28px; }
+        .wood-bar p { color: #d4b58e; margin: 4px 0 0 0; font-size: 13px; }
 
-        .wood-bar p {
-            color: #d4b58e;
-            margin: 4px 0 0 0;
-            font-size: 13px;
-            letter-spacing: 1px;
-        }
+        .layout-container { display: flex; min-height: 650px; }
 
-        /* Divisor de Madera Liviano */
-        .wood-divider {
-            height: 6px;
-            background: linear-gradient(90deg, #1a0e04, #4a2c11, #7a4b1e, #4a2c11, #1a0e04);
-            border-top: 1px solid #000;
-            border-bottom: 1px solid #000;
-            margin: 20px 0;
-        }
-
-        /* Estructura Tripartita */
-        .layout-container {
-            display: flex;
-            min-height: 650px;
-        }
-
-        /* COLUMNA 1: Menú Lateral Izquierdo */
         aside.sidebar-left {
-            width: 220px;
-            background: rgba(7, 7, 10, 0.95);
-            border-right: 1px solid #1c1c28;
-            padding: 15px 10px;
-            flex-shrink: 0;
+            width: 220px; background: rgba(7, 7, 10, 0.95);
+            border-right: 1px solid #1c1c28; padding: 15px 10px; flex-shrink: 0;
         }
 
-        .menu-group {
-            margin-bottom: 20px;
-        }
-
+        .menu-group { margin-bottom: 20px; }
         .menu-title {
-            color: #ffaa33;
-            font-size: 11px;
-            text-transform: uppercase;
-            font-weight: bold;
-            letter-spacing: 1px;
-            border-bottom: 1px solid #2a1a08;
-            padding-bottom: 4px;
-            margin-bottom: 8px;
+            color: #ffaa33; font-size: 11px; text-transform: uppercase;
+            font-weight: bold; border-bottom: 1px solid #2a1a08; padding-bottom: 4px; margin-bottom: 8px;
         }
 
         .menu-btn {
-            width: 100%;
-            background: linear-gradient(180deg, #15151c, #0d0d12);
-            border: 1px solid #252533;
-            color: #ccc;
-            padding: 10px;
-            margin-bottom: 6px;
-            text-align: left;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-            border-radius: 3px;
-            transition: all 0.2s;
-            display: block;
+            width: 100%; background: linear-gradient(180deg, #15151c, #0d0d12);
+            border: 1px solid #252533; color: #ccc; padding: 10px; margin-bottom: 6px;
+            text-align: left; font-weight: bold; font-size: 13px; cursor: pointer; border-radius: 3px;
         }
 
         .menu-btn:hover, .menu-btn.active {
             background: linear-gradient(180deg, #4a2c11, #2b1807);
-            color: #ffdd99;
-            border-color: #7a4b1e;
-            box-shadow: 0 0 8px rgba(122, 75, 30, 0.5);
+            color: #ffdd99; border-color: #7a4b1e;
         }
 
-        /* COLUMNA 2: Panel Central Unificado */
-        main.content-panel {
-            flex-grow: 1;
-            padding: 25px;
-            background: rgba(12, 12, 18, 0.9);
-            border-right: 1px solid #1c1c28;
-        }
-
+        main.content-panel { flex-grow: 1; padding: 25px; background: rgba(12, 12, 18, 0.9); }
         .main-container-box {
-            background: rgba(16, 16, 23, 0.95);
-            border: 1px solid #222233;
-            padding: 20px;
-            border-radius: 4px;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+            background: rgba(16, 16, 23, 0.95); border: 1px solid #222233;
+            padding: 20px; border-radius: 4px;
         }
 
-        .panel-title {
-            color: #ff3333;
-            margin: 0 0 15px 0;
-            font-size: 22px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+        .panel-title { color: #ff3333; margin: 0 0 15px 0; font-size: 22px; text-transform: uppercase; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        .tab-content {
-            display: none;
+        /* --- FORMULARIO DE REGISTRO ESTILIZADO --- */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #ffaa33; font-size: 12px; text-transform: uppercase; margin-bottom: 5px; font-weight: bold; }
+        .form-input, .form-select {
+            width: 100%; padding: 10px; background: #08080c; border: 1px solid #33200a;
+            color: #fff; font-size: 14px; border-radius: 3px; outline: none;
         }
+        .form-input:focus, .form-select:focus { border-color: #ffaa33; box-shadow: 0 0 5px rgba(255, 170, 51, 0.4); }
+        .btn-submit {
+            width: 100%; padding: 12px; background: linear-gradient(180deg, #4a2c11, #2b1807);
+            border: 1px solid #7a4b1e; color: #ffdd99; font-weight: bold; font-size: 14px;
+            text-transform: uppercase; cursor: pointer; border-radius: 3px; margin-top: 10px;
+        }
+        .btn-submit:hover { background: linear-gradient(180deg, #7a4b1e, #4a2c11); box-shadow: 0 0 10px rgba(122, 75, 30, 0.6); }
 
-        .tab-content.active {
-            display: block;
-        }
+        aside.sidebar-right { width: 260px; background: rgba(7, 7, 10, 0.95); padding: 15px; flex-shrink: 0; }
+        .widget-box { background: rgba(16, 16, 23, 0.95); border: 1px solid #252533; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+        .widget-title { color: #ffaa33; font-size: 13px; text-transform: uppercase; font-weight: bold; border-bottom: 1px solid #33200a; padding-bottom: 6px; margin-bottom: 12px; }
 
-        /* COLUMNA 3: Barra Estática Derecha (Anclaje a Tierra) */
-        aside.sidebar-right {
-            width: 260px;
-            background: rgba(7, 7, 10, 0.95);
-            padding: 15px;
-            flex-shrink: 0;
-        }
-
-        .widget-box {
-            background: rgba(16, 16, 23, 0.95);
-            border: 1px solid #252533;
-            padding: 15px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-        }
-
-        .widget-title {
-            color: #ffaa33;
-            font-size: 13px;
-            text-transform: uppercase;
-            font-weight: bold;
-            border-bottom: 1px solid #33200a;
-            padding-bottom: 6px;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
-
-        .job-item {
-            background: #0a0a0f;
-            border-left: 3px solid #7a4b1e;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            font-size: 13px;
-            color: #ddd;
-        }
-
-        /* Slider Interactivo (Off-Canon) */
-        .slider-container {
-            margin-top: 15px;
-        }
-
-        .slider-label {
-            font-size: 12px;
-            color: #aaa;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .intent-slider {
-            width: 100%;
-            accent-color: #ffaa33;
-            cursor: pointer;
-        }
-
-        .slider-result {
-            margin-top: 10px;
-            font-size: 12px;
-            color: #ffaa33;
-            font-weight: bold;
-            text-align: center;
-            background: #17110a;
-            padding: 6px;
-            border: 1px solid #4a2c11;
-            border-radius: 3px;
-        }
-
-        footer {
-            border-top: 1px solid #1f1f2e;
-            padding: 15px;
-            text-align: center;
-            font-size: 12px;
-            color: #666;
-            background: #050508;
-        }
-
-        /* Mobile Query */
-        @media (max-width: 900px) {
-            #mobile-block { display: block; }
-            #health-alert { display: none !important; }
-            #main-wrapper { display: none; }
-            .layout-container { flex-direction: column; }
-            aside.sidebar-left, aside.sidebar-right { width: 100%; }
-        }
+        footer { border-top: 1px solid #1f1f2e; padding: 15px; text-align: center; font-size: 12px; color: #666; background: #050508; }
     </style>
 </head>
 <body>
@@ -337,7 +197,7 @@
         </div>
     </div>
 
-    <!-- Alerta de Salud (3s) -->
+    <!-- Alerta de Salud -->
     <div id="health-alert">
         <div class="scan-line"></div>
         <div class="led-cube"></div>
@@ -349,152 +209,109 @@
         <p id="countdown" style="font-family: monospace; color: #0078d7;">Iniciando en 3...</p>
     </div>
 
-    <!-- Layout Estándar Estilo Tibera -->
+    <!-- Main Wrapper -->
     <div id="main-wrapper">
-        
-        <!-- Moldura de Madera Superior -->
         <header class="wood-bar">
             <h1>Bootcamp Bonemellow</h1>
             <p>Academia de Interpretación y Empleo Bilingüe</p>
         </header>
 
         <div class="layout-container">
-            
-            <!-- COLUMNA 1: Menú Lateral Izquierdo -->
             <aside class="sidebar-left">
                 <div class="menu-group">
                     <div class="menu-title">Navegación</div>
                     <button class="menu-btn active" onclick="switchTab('news')">Latest News</button>
+                    <button class="menu-btn" onclick="switchTab('registro')">Libro de Visitas</button>
                     <button class="menu-btn" onclick="switchTab('trayectoria')">Trayectoria Real</button>
-                    <button class="menu-btn" onclick="switchTab('simulador')">Salón TheAveks</button>
                 </div>
-
                 <div class="menu-group">
                     <div class="menu-title">Academia</div>
                     <button class="menu-btn" onclick="switchTab('tiers')">Niveles & Precios</button>
-                    <button class="menu-btn" onclick="switchTab('registro')">Inscripciones</button>
                 </div>
             </aside>
 
-            <!-- COLUMNA 2: Panel Central Unificado -->
             <main class="content-panel">
                 <div class="main-container-box">
                     
                     <!-- TAB: LATEST NEWS -->
                     <div id="tab-news" class="tab-content active">
                         <h2 class="panel-title">Latest News - Bootcamp Bonemellow</h2>
-                        <div style="font-size: 11px; color: #666; margin-bottom: 10px;">28 de Agosto, 2026</div>
                         <p style="color: #ccc; line-height: 1.6;">
-                            Bienvenido al portal oficial. La estructura se ha actualizado al formato estándar de navegación. Explora los paneles laterales para conocer la oferta académica, la metodología de simulación y las oportunidades de empleo.
+                            Bienvenido al portal oficial. Explora el menú lateral e inscríbete en el Libro de Visitas para registrar tu presencia.
                         </p>
-                        
-                        <div class="wood-divider"></div>
+                    </div>
 
-                        <h3 style="color: #ffaa33; font-size: 16px; margin-top: 0;">Próximas Incursiones Bilingües</h3>
-                        <p style="color: #aaa; font-size: 14px; line-height: 1.5;">
-                            Los salones de práctica activa están listos para la simulación de llamadas críticas y entrevistas de trabajo. Revisa los requisitos de inscripción en el menú lateral.
+                    <!-- TAB: REGISTRO (LIBRO DE VISITAS Y CONTACTO) -->
+                    <div id="tab-registro" class="tab-content">
+                        <h2 class="panel-title">Libro de Visitas de Aventureros</h2>
+                        <p style="color: #aaa; font-size: 13px; margin-bottom: 20px;">
+                            Registra tu nombre y número telefónico para ponernos en contacto contigo. Elige tu rama de interés y tu epíteto.
                         </p>
+
+                        <!-- Para enviar datos a tu correo gratis: Reemplaza "TU_FORM_ID" con tu código de Formspree.io -->
+                        <form action="https://formspree.io/f/TU_FORM_ID" method="POST" id="guestbook-form">
+                            <div class="form-group">
+                                <label for="nombre">Nombre del Aventurero / Visitante</label>
+                                <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Ej. Hernán / Pilar Godoy" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefono">Número Telefónico / WhatsApp (Para contacto)</label>
+                                <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+52 123 456 7890" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rama">Área de Interés / Orientación</label>
+                                <select id="rama" name="rama" class="form-select" required>
+                                    <option value="Psicología de la Comunicación">Psicología de la Comunicación</option>
+                                    <option value="Mercadotecnia & Estrategia">Mercadotecnia & Estrategia</option>
+                                    <option value="Interpretación de Emergencias (911)">Interpretación de Emergencias (911)</option>
+                                    <option value="Exploración Libre">Exploración Libre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="epiteto">Elige tu Slogan / Epíteto</label>
+                                <select id="epiteto" name="epiteto" class="form-select" required>
+                                    <option value="El Avaricioso">"El Avaricioso" (En busca del valor real)</option>
+                                    <option value="El Errante">"El Errante" (En busca del conocimiento)</option>
+                                    <option value="El Travieso">"El Travieso" (Desafiando el camino)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Inscribir Firma en el Libro</button>
+                        </form>
                     </div>
 
                     <!-- TAB: TRAYECTORIA -->
                     <div id="tab-trayectoria" class="tab-content">
-                        <h2 class="panel-title">Trayectoria & Respaldo Real</h2>
-                        <p style="color: #bbb;">Instrucción basada en experiencia técnica de trinchera:</p>
-                        <ul style="color: #aaa; line-height: 1.8;">
-                            <li><b>Language Line:</b> Interpretación certificada en llamadas de emergencia 911.</li>
-                            <li><b>Alorica & Teleperformance:</b> Operación bilingüe de alta exigencia en entornos corporativos.</li>
-                            <li>Dominio de vocabulario técnico en tiempo real y gestión de escenarios bajo presión.</li>
-                        </ul>
+                        <h2 class="panel-title">Trayectoria Real</h2>
+                        <p style="color: #bbb;">Experiencia en Language Line, Alorica y Teleperformance.</p>
                     </div>
 
-                    <!-- TAB: SIMULADOR THEAVEKS -->
-                    <div id="tab-simulador" class="tab-content">
-                        <h2 class="panel-title">Simulador Interactivo "TheAveks"</h2>
-                        <p style="color: #bbb;">Gamificación aplicada al aprendizaje práctico:</p>
-                        <ul style="color: #aaa; line-height: 1.8;">
-                            <li>Ambiente interactivo para perder el miedo al micrófono y ganar fluidez conversacional.</li>
-                            <li>Simulaciones en vivo de entrevistas de trabajo para el sector bilingüe.</li>
-                            <li>Prácticas controladas de atención de llamadas en entornos dinámicos.</li>
-                        </ul>
-                    </div>
-
-                    <!-- TAB: TIERS UNIFICADOS -->
+                    <!-- TAB: TIERS -->
                     <div id="tab-tiers" class="tab-content">
-                        <h2 class="panel-title">Niveles de Formación & Inversión</h2>
-                        
-                        <div style="margin-bottom: 15px;">
-                            <h3 style="margin:0; color:#fff;">Tier 1: Fundamentos</h3>
-                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$1,500 MXN</div>
-                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Bases de conversación, construcción de vocabulario y confianza al hablar.</p>
-                        </div>
-
-                        <div class="wood-divider"></div>
-
-                        <div style="margin-bottom: 15px;">
-                            <h3 style="margin:0; color:#fff;">Tier 2: Fluidez</h3>
-                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$2,200 MXN</div>
-                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Práctica intensiva en simulador, ritmo conversacional y manejo de velocidad.</p>
-                        </div>
-
-                        <div class="wood-divider"></div>
-
-                        <div>
-                            <h3 style="margin:0; color:#ffaa33;">Tier 3: Inmersión Total (Profesional)</h3>
-                            <div style="color: #ff3333; font-weight: bold; font-size: 18px;">$3,000 MXN</div>
-                            <p style="color:#aaa; font-size:13px; margin-top: 4px;">Preparación para llamadas de alta exigencia, simulación de entrevistas y perfilado laboral directo.</p>
-                        </div>
-                    </div>
-
-                    <!-- TAB: REGISTRO -->
-                    <div id="tab-registro" class="tab-content">
-                        <h2 class="panel-title">Inscripciones & Contacto</h2>
-                        <p style="color: #bbb;">Proceso de selección para el primer salón <b>TheAveks</b>.</p>
-                        <p style="color: #888; font-size: 14px;">Contacta con la administración para evaluar tu nivel actual y coordinar tu horario de simulador.</p>
+                        <h2 class="panel-title">Niveles de Formación</h2>
+                        <p style="color: #aaa;">Tier 1 ($1,500) | Tier 2 ($2,200) | Tier 3 ($3,000 MXN)</p>
                     </div>
 
                 </div>
             </main>
 
-            <!-- COLUMNA 3: Barra Estática Derecha (Anclaje a Tierra) -->
             <aside class="sidebar-right">
-                
                 <div class="widget-box">
-                    <div class="widget-title">Perfil de Salida</div>
-                    <div class="job-item">
-                        <strong>Intérprete Bilingüe</strong>
-                        <div style="font-size: 11px; color: #888;">Llamadas críticas / 911 / Médicas</div>
-                    </div>
-                    <div class="job-item">
-                        <strong>Atención al Cliente</strong>
-                        <div style="font-size: 11px; color: #888;">Soporte CSR Bilingüe Corporativo</div>
-                    </div>
-                    <div class="job-item">
-                        <strong>Conmutador de Apoyo</strong>
-                        <div style="font-size: 11px; color: #888;">Gestión de enlaces y Dispatcher</div>
-                    </div>
+                    <div class="widget-title">Estado del Servidor</div>
+                    <p style="font-size: 12px; color: #888;">Conexión directa vía Megacable 250mb.</p>
                 </div>
-
-                <!-- Elemento Interactivo Off-Canon -->
-                <div class="widget-box">
-                    <div class="widget-title">Diagnóstico de Intención</div>
-                    <div class="slider-container">
-                        <span class="slider-label">¿Las puertas del inglés están abiertas para ti? Desliza para evaluar:</span>
-                        <input type="range" min="1" max="3" value="1" class="intent-slider" id="intentRange" oninput="updateSliderOutput(this.value)">
-                        <div class="slider-result" id="sliderResult">Nivel 1: Descubriendo el potencial</div>
-                    </div>
-                </div>
-
             </aside>
-
         </div>
 
         <footer>
-            OPERADOR MATTUS | Estación activa en órbita | Conectado vía Megacable: 250mb estables.
+            OPERADOR MATTUS | Estación activa en órbita
         </footer>
     </div>
 
     <script>
-        // Lógica Alerta 3s
         let timeLeft = 3;
         const countdownElement = document.getElementById('countdown');
         const alertElement = document.getElementById('health-alert');
@@ -504,45 +321,29 @@
             const timer = setInterval(() => {
                 timeLeft--;
                 countdownElement.textContent = `Iniciando en ${timeLeft}...`;
-                
                 if (timeLeft <= 0) {
                     clearInterval(timer);
                     alertElement.style.display = 'none';
                     mainWrapper.style.display = 'block';
-                    document.body.classList.add('bg-active'); // Activa el fondo al terminar los 3s
+                    document.body.classList.add('bg-active');
                 }
             }, 1000);
         }
 
-        // Fuerza acceso en móvil
         function forceMobileAccess() {
             document.getElementById('mobile-block').style.display = 'none';
             mainWrapper.style.display = 'block';
-            document.body.classList.add('bg-active'); // Activa el fondo si entra por móvil
+            document.body.classList.add('bg-active');
         }
 
-        // Cambio Dinámico de Tabs
         function switchTab(tabId) {
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tab => tab.classList.remove('active'));
-
             const buttons = document.querySelectorAll('.menu-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
 
             document.getElementById('tab-' + tabId).classList.add('active');
             event.currentTarget.classList.add('active');
-        }
-
-        // Control del Slider Interactivo Derecha
-        function updateSliderOutput(val) {
-            const resultBox = document.getElementById('sliderResult');
-            if (val == 1) {
-                resultBox.textContent = "Nivel 1: Puertas entreabiertas (Construyendo bases)";
-            } else if (val == 2) {
-                resultBox.textContent = "Nivel 2: Puertas abiertas (Fluidez y confianza)";
-            } else if (val == 3) {
-                resultBox.textContent = "Nivel 3: Inmersión Total (Acceso a vacantes reales)";
-            }
         }
     </script>
 </body>
