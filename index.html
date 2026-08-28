@@ -20,7 +20,7 @@
 
         /* --- CLASE PARA EL FONDO OFICIAL (DESKTOPS) --- */
         body.bg-active {
-            background-image: linear-gradient(rgba(5, 5, 8, 0.75), rgba(5, 5, 8, 0.75)), url('bg-tibia.jpg.jpg');
+            background-image: linear-gradient(rgba(5, 5, 8, 0.75), rgba(5, 5, 8, 0.75)), url('bg-tibia.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -426,16 +426,16 @@
             <aside class="sidebar-left">
                 <div class="menu-group">
                     <div class="menu-title">Navegación</div>
-                    <button class="menu-btn active" onclick="switchTab('news', event)">Latest News</button>
-                    <button class="menu-btn" onclick="switchTab('trayectoria', event)">Trayectoria Real</button>
-                    <button class="menu-btn" onclick="switchTab('simulador', event)">Salón TheAveks</button>
+                    <button class="menu-btn active" id="btn-news" onclick="switchTab('news', 'btn-news')">Latest News</button>
+                    <button class="menu-btn" id="btn-trayectoria" onclick="switchTab('trayectoria', 'btn-trayectoria')">Trayectoria Real</button>
+                    <button class="menu-btn" id="btn-simulador" onclick="switchTab('simulador', 'btn-simulador')">Salón TheAveks</button>
                 </div>
 
                 <div class="menu-group">
                     <div class="menu-title">Academia</div>
-                    <button class="menu-btn" onclick="switchTab('tiers', event)">Niveles & Precios</button>
-                    <button class="menu-btn" onclick="switchTab('registro', event)">Inscripciones</button>
-                    <button class="menu-btn" onclick="switchTab('inscritos', event)">Inscritos</button>
+                    <button class="menu-btn" id="btn-tiers" onclick="switchTab('tiers', 'btn-tiers')">Niveles & Precios</button>
+                    <button class="menu-btn" id="btn-registro" onclick="switchTab('registro', 'btn-registro')">Inscripciones</button>
+                    <button class="menu-btn" id="btn-inscritos" onclick="switchTab('inscritos', 'btn-inscritos')">Inscritos</button>
                 </div>
             </aside>
 
@@ -508,14 +508,14 @@
                         </div>
                     </div>
 
-                    <!-- TAB: REGISTRO (FORMULARIO PRIVADO DE ALTA) -->
+                    <!-- TAB: REGISTRO (FORMULARIO CON ENVÍO EN SEGUNDO PLANO) -->
                     <div id="tab-registro" class="tab-content">
                         <h2 class="panel-title">Inscripción / Libro de Visitas</h2>
                         <p style="color: #aaa; font-size: 13px; margin-bottom: 20px;">
                             Inscribe tus datos para ingresar al salón. Toda información privada es procesada de forma segura.
                         </p>
 
-                        <form action="https://formspree.io/f/TU_FORM_ID" method="POST" id="guestbook-form" onsubmit="registrarAventurero(event)">
+                        <form id="guestbook-form" onsubmit="registrarAventurero(event)">
                             <div class="form-group">
                                 <label for="nombre">Nombre / Alias del Viajero</label>
                                 <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Ej. Hernán / Pilar Godoy" required>
@@ -644,7 +644,7 @@
         }
 
         // Cambio Dinámico de Tabs
-        function switchTab(tabId, evt) {
+        function switchTab(tabId, btnId) {
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tab => tab.classList.remove('active'));
 
@@ -652,7 +652,12 @@
             buttons.forEach(btn => btn.classList.remove('active'));
 
             document.getElementById('tab-' + tabId).classList.add('active');
-            if (evt) evt.currentTarget.classList.add('active');
+            
+            if (btnId) {
+                document.getElementById(btnId).classList.add('active');
+            } else {
+                document.getElementById('btn-' + tabId).classList.add('active');
+            }
         }
 
         // Control del Slider Interactivo Derecha
@@ -667,18 +672,37 @@
             }
         }
 
-        // Añadir usuario a la vista pública de Inscritos únicamente (Nombre + Fecha actual)
+        // Registro AJAX en Segundo Plano + Redirección a Latest News
         function registrarAventurero(e) {
+            e.preventDefault();
+
+            const form = e.target;
             const nombre = document.getElementById('nombre').value;
             const hoy = new Date();
             const fechaStr = hoy.toLocaleDateString('es-ES');
 
+            // 1. Firma pública únicamente de Nombre y Fecha
             const tbody = document.getElementById('lista-inscritos');
             const tr = document.createElement('tr');
             tr.innerHTML = `<td>${nombre}</td><td>${fechaStr}</td>`;
             tbody.appendChild(tr);
 
-            alert('Inscripción registrada con éxito. Solo tu nombre y fecha son públicos.');
+            // 2. Despacho silencioso por backend si configuras tu Formspree ID más adelante
+            const formData = new FormData(form);
+            fetch("https://formspree.io/f/TU_FORM_ID", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).catch(error => console.log("Procesado en cliente. Configurar ID Formspree para recepción de correos."));
+
+            // 3. Reset de campos
+            form.reset();
+
+            // 4. Confirmación y redirección limpia a Latest News
+            alert('¡Inscripción exitosa! Redirigiendo a Latest News...');
+            switchTab('news', 'btn-news');
         }
     </script>
 </body>
